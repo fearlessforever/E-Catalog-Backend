@@ -57,6 +57,27 @@ class PerencanaanDataController extends Controller
         }
     }
 
+    public function getDataList(Request $request){
+        $validParam = $request->only(['region','period']);
+        $rulesValidation = [];
+        
+        if(isset($validParam['region']))
+            $rulesValidation['region']='required|string';
+        if(isset($validParam['period']))
+            $rulesValidation['period']='required|integer';
+
+        if(!empty($rulesValidation))
+            $validParam = $request->validate($rulesValidation,$request->all());
+        
+        $data = $this->perencanaanDataService->listByRegionPeriod( periode: $validParam['period'] ?? null , region: $validParam['region'] ?? null );
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data berhasil didapat!',
+            'data' => $data
+        ], 200);
+    }
+
     public function storeInformasiUmumData(Request $request)
     {
         $rules = [

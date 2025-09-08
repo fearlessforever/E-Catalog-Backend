@@ -16,4 +16,10 @@ return [
 
     'STATUS_REKONSILIASI' => 'Dalam Proses Rekonsiliasi',
     'STATUS_PENYEBARLUASAN_DATA' => 'Penyebarluasan Data',
+
+
+    'ORG_NAME' => env('ORG_NAME',''),
+    'ORG_LOGO_URL' => env('ORG_LOGO_URL',''),
+    'ORG_TYPE' => env('ORG_TYPE',''),
+    'ORG_REGION_CODE' => env('ORG_REGION_CODE',''),
 ];

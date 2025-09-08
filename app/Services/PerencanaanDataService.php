@@ -127,4 +127,30 @@ class PerencanaanDataService
 
         return $result;
     }
+
+    public function listByRegionPeriod( string $region=null , int $periode=null ){
+        $query = PerencanaanData::join('informasi_umum', 'perencanaan_data.informasi_umum_id', '=', 'informasi_umum.id')
+            ->select([
+                'perencanaan_data.id As id',
+                'perencanaan_data.status',
+                'informasi_umum.nama_paket',
+                'informasi_umum.nama_balai',
+                'informasi_umum.nama_ppk',
+                'informasi_umum.jabatan_ppk',
+                'informasi_umum.kode_rup',
+                'perencanaan_data.region',
+                'perencanaan_data.periode',
+            ]);
+        
+        if($region){
+            $query->where('region',$region);
+        }
+        if($periode){
+            $query->where('periode',$periode);
+        }
+            
+        $result = $query->get();
+
+        return $result;
+    }
 }

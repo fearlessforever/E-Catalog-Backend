@@ -19,7 +19,9 @@ class PerencanaanData extends Model
         'pengawas_id',
         'pengolah_data_id',
         'doc_berita_acara',
-        'doc_berita_acara_validasi'
+        'doc_berita_acara_validasi',
+        'region',
+        'periode',
     ];
 
     public function informasiUmum()

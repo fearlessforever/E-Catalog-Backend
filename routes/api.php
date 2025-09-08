@@ -67,24 +67,7 @@ Route::get('/get-vendor/{id}', [VendorController::class, 'getVendor']);
 Route::get('/get-vendor-all', [VendorController::class, 'getVendorAll']);
 Route::post('/input-vendor', [VendorController::class, 'inputVendor']);
 
-Route::post('/perencanaan-data/store-informasi-umum/', [PerencanaanDataController::class, 'storeInformasiUmumData']);
-Route::get('/perencanaan-data/informasi-umum/{id}', [PerencanaanDataController::class, 'getInformasiUmumByPerencanaanId']);
-Route::post('/perencanaan-data/store-identifikasi-kebutuhan', [PerencanaanDataController::class, 'storeIdentifikasiKebutuhan']);
-Route::get('/perencanaan-data/get-identifikasi-kebutuhan/{id}', [PerencanaanDataController::class, 'getIdentifikasiKebutuhanStored']);
 
-Route::get('/perencanaan-data/get-data-vendor/{id}', [PerencanaanDataController::class, 'getAllDataVendor']);
-Route::post('/perencanaan-data/store-shortlist-vendor', [PerencanaanDataController::class, 'selectDataVendor']);
-Route::get('/perencanaan-data/perencanaan-data-result', [PerencanaanDataController::class, 'perencanaanDataResult']);
-Route::get('/perencanaan-data/shortlist-detail-identifikasi', [PerencanaanDataController::class, 'getShortlistVendorSumberDaya']);
-Route::post('/perencanaan-data/adjust-identifikasi-kebutuhan', [PerencanaanDataController::class, 'adjustShortlistVendor']);
-Route::post('/perencanaan-data/save-perencanaan-data/{id}', [PerencanaanDataController::class, 'changeStatusPerencanaan']);
-Route::get('/perencanaan-data/table-list-prencanaan-data', [PerencanaanDataController::class, 'tableListPerencanaan']);
-Route::get('/perencanaan-data/get-kuisioner-informasi-umum/{id}', [KuisionerController::class, 'getInformasiUmum']);
-Route::get('/perencanaan-data/get-kuisioner-material/{id}', [KuisionerController::class, 'getMaterial']);
-Route::get('/perencanaan-data/get-kuisioner-peralatan/{id}', [KuisionerController::class, 'getPeralatan']);
-Route::get('/perencanaan-data/get-kuisioner-tenaga-kerja/{id}', [KuisionerController::class, 'getTenagaKerja']);
-Route::get('/perencanaan-data/get-kuisioner-short-list-vendor/{id}', [KuisionerController::class, 'getShortListVendor']);
-Route::post('perencanaan-data/generate-pdf-sunting/{id}', [KuisionerController::class, 'generatePdf']);
 
 
 Route::get('/test-email', function () {
@@ -153,3 +136,6 @@ Route::get('/eksternal/get-all-data-tenaga-kerja', [EksternalAppController::clas
 Route::get('/pj-balai/list-user', [UsersController::class, 'listByRoleAndByBalai']);
 Route::get('/pj-balai/list-user-standby', [UsersController::class, 'listByRoleAndByBalaiStatusStandby']);
 Route::get('/pj-balai/list-user-by-balai', [UsersController::class, 'listUserByNamaBalai']);
+
+Route::prefix('settings')->group( base_path('routes/api/settings.php') );
+Route::prefix('perencanaan-data')->group( base_path('routes/api/perencanaan_data.php') );
